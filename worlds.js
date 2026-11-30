@@ -22,12 +22,33 @@ export function createWorlds(section){
  const yearLinks=[...section.querySelectorAll('.world-year-link')],yearStops=[...section.querySelectorAll('.world-year-stop')];
  const yearName=years?.querySelector('.world-year-name'),yearPeriod=years?.querySelector('.world-year-period');
  const yearConnectors=years?.querySelector('.world-year-connectors');
- const monthPoint=value=>{const [year,month]=String(value||'2006-01').split('-').map(Number);return clamp(((year-2006)*12+month-1)/227);};
- const projects=cards.map(card=>({id:card.id,name:card.querySelector('h3').textContent.trim(),start:card.dataset.start,end:card.dataset.end,
-  startPoint:monthPoint(card.dataset.start),endPoint:monthPoint(card.dataset.end)}));
+ const now=new Date();
+ function monthIndex(date){
+  if(date==='present')return now.getFullYear()*12+now.getMonth();
+  const [year,month]=date.split('-').map(Number);
+  // A year-only entry sits at the center of its year on the graphical axis.
+  return year*12+(month===undefined?5.5:month-1);
+ }
+ const projects=cards.map(card=>({
+  name:card.querySelector('h3').textContent.trim(),
+  period:card.querySelector('.project-company span').textContent.trim(),
+  start:monthIndex(card.dataset.start),
+  end:monthIndex(card.dataset.end||card.dataset.start)
+ }));
+ const firstYear=Math.floor(Math.min(...projects.map(p=>p.start))/12);
+ const lastYear=Math.floor(Math.max(...projects.map(p=>p.end))/12);
+ const axisStart=firstYear*12,axisEnd=lastYear*12+11;
+ const point=month=>(month-axisStart)/(axisEnd-axisStart);
+ const origins=section.querySelectorAll('.world-year-origin');
+ projects.forEach((project,index)=>{
+  project.startPoint=point(project.start);project.endPoint=point(project.end);
+  origins[index]?.style.setProperty('--year-at',`${project.startPoint*100}%`);
+ });
+ const bounds=section.querySelectorAll('.world-year-bounds span');
+ if(bounds.length===2){bounds[0].textContent=firstYear;bounds[1].textContent=lastYear;}
  const set=(el,name,value)=>el.style.setProperty(name,String(value));
  const lerp=(a,b,p)=>a+(b-a)*p;
- let enabled=false,current=worldFrame(0,cards.length),lastAccessible='',pendingFocus=false,lastYear=-1,yearGeometry='';
+ let enabled=false,current=worldFrame(0,cards.length),lastAccessible='',pendingFocus=false,lastProjectIndex=-1,yearGeometry='';
  hud.tabIndex=-1;
  cards.forEach(card=>card.tabIndex=-1);
  section.style.setProperty('--world-span',worldLength(cards.length)+1);
@@ -76,9 +97,9 @@ export function createWorlds(section){
   set(years,'--year-point',`${lerp(project.startPoint,next.startPoint,frame.push)*100}%`);
   set(years,'--year-start',`${project.startPoint*100}%`);
   set(years,'--year-duration',`${(project.endPoint-project.startPoint)*100}%`);
-  if(lastYear!==frame.index){
-   lastYear=frame.index;
-   yearName.textContent=project.name;yearPeriod.textContent=`${project.start.replace('-','.')} — ${project.end.replace('-','.')}`;
+  if(lastProjectIndex!==frame.index){
+   lastProjectIndex=frame.index;
+   yearName.textContent=project.name;yearPeriod.textContent=project.period;
    yearLinks.forEach((link,index)=>{if(index===frame.index)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');});
    yearStops.forEach((stop,index)=>stop.classList.toggle('is-current',index===frame.index));
   }
