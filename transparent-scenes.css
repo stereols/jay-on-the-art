@@ -4,6 +4,9 @@ body:not(.resume-page) :is(.journey-intro,.career-journey,.world-tiles,.worlds-p
   .aelin-showcase,.practice,.career-arrival,.career-heading){background:transparent;}
 body:not(.resume-page) .career-project-copy{
   --muted:#46504d;
+  min-inline-size:0;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
   background:rgba(250,247,240,.84);
   border:1px solid rgba(55,67,61,.15);
   border-radius:12px;
@@ -11,6 +14,16 @@ body:not(.resume-page) .career-project-copy{
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
 }
+.career-project-copy :is(h3,.project-genre){text-wrap:balance;}
+.career-project-copy .career-project-detail>span{
+  min-inline-size:0;
+  text-wrap:pretty;
+}
+.career-project-copy>.eyebrow>span{
+  flex:none;
+  white-space:nowrap;
+}
+html.motion-layout .career-project-copy{width:clamp(216px,24vw,370px);}
 html:not(.motion-layout) body:not(.resume-page) .career-project-copy{
   padding:clamp(16px,2.4vw,28px);
 }
