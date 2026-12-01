@@ -44,7 +44,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #345d50; outline-offs
 .profile-links a:hover { border-color: var(--ink); }
 .resume-introduction { margin-top: 30px; padding-top: 25px; border-top: 1.5px solid var(--ink); }
 .resume-introduction h2 { margin: 0 0 13px; font-size: 18px; font-weight: 700; line-height: 1.7; letter-spacing: -.035em; word-break: keep-all; }
-.resume-introduction p { margin: 0 0 7px; color: var(--body); font-size: 14px; line-height: 1.95; }
+.resume-introduction p { margin: 0 0 1rem; color: var(--body); font-size: 14px; line-height: 1.95; }
 .resume-introduction p:last-child { margin-bottom: 0; }
 .resume-introduction p,
 .job-points li,
@@ -68,7 +68,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #345d50; outline-offs
 .job-role { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; margin-top: 5px; }
 .job-role p { margin: 0; color: var(--body); font-size: 13px; font-weight: 500; line-height: 1.8; }
 .job-role > span { color: var(--muted); font-size: 12px; line-height: 1.8; }
-.job-points { display: grid; gap: 7px; padding: 0 0 0 15px; margin: 14px 0 0; color: var(--body); }
+.job-points { display: grid; gap: .75rem; padding: 0 0 0 15px; margin: 14px 0 0; color: var(--body); }
 .job-points li { padding-left: 3px; font-size: 14px; line-height: 1.9; }
 .job-points li::marker { color: #969d95; font-size: 9px; }
 .job-points strong { color: var(--ink); font-weight: 700; }
@@ -142,7 +142,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #345d50; outline-offs
   .job-role { flex-wrap: wrap; gap: 0 12px; }
   .job-role p { font-size: 12px; }
   .job-role > span { font-size: 11px; }
-  .job-points { margin-top: 11px; gap: 7px; padding-left: 13px; }
+  .job-points { margin-top: 11px; padding-left: 13px; }
   .job-points li { padding-left: 2px; font-size: 13px; line-height: 1.95; }
   .resume-practice > div { flex-wrap: wrap; gap: 6px; }
   .resume-practice h3 { font-size: 12px; }
